@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUST Sylhet — Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <h1 class="app-title">
+        <span class="logo-dot"></span>
+        SUST Weather
+      </h1>
+      <p class="app-subtitle">
+        Shahjalal University of Science and Technology, Sylhet
+      </p>
+    </header>
+
+    <main class="app-main">
+      <!-- Loading state -->
+      <div id="loading" class="state loading" aria-live="polite">
+        <div class="spinner"></div>
+        <p>Fetching the latest weather for Sylhet…</p>
+      </div>
+
+      <!-- Error state -->
+      <div id="error" class="state error" role="alert" hidden>
+        <h2>⚠️ Something went wrong</h2>
+        <p id="error-message">Unable to load weather data.</p>
+        <p class="error-hint">
+          Make sure you've added your OpenWeatherMap API key in <code>script.js</code>.
+        </p>
+      </div>
+
+      <!-- Current weather card -->
+      <section
+        id="current-weather"
+        class="current-card"
+        aria-label="Current weather"
+        hidden
+      >
+        <div class="current-left">
+          <h2 id="city-name">—</h2>
+          <p id="current-date" class="current-date">—</p>
+          <div class="temperature">
+            <span id="temp-value">—</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <p id="condition-text" class="condition-text">—</p>
+        </div>
+        <div class="current-right">
+          <img
+            id="condition-icon"
+            class="condition-icon"
+            src=""
+            alt="Weather condition icon"
+          />
+        </div>
+      </section>
+
+      <!-- Metrics row -->
+      <section
+        id="metrics"
+        class="metrics"
+        aria-label="Weather details"
+        hidden
+      >
+        <div class="metric">
+          <div class="metric-icon">💧</div>
+          <div class="metric-info">
+            <span class="metric-label">Humidity</span>
+            <span class="metric-value" id="humidity-value">—%</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon">🌬️</div>
+          <div class="metric-info">
+            <span class="metric-label">Wind</span>
+            <span class="metric-value" id="wind-value">— m/s</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon">🌡️</div>
+          <div class="metric-info">
+            <span class="metric-label">Feels like</span>
+            <span class="metric-value" id="feels-like-value">—°C</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-icon">👁️</div>
+          <div class="metric-info">
+            <span class="metric-label">Visibility</span>
+            <span class="metric-value" id="visibility-value">— km</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-day forecast -->
+      <section id="forecast-section" class="forecast" hidden>
+        <h3 class="section-title">5-Day Forecast</h3>
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Weather data by
+        <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a>
+        · Last updated <span id="last-updated">—</span>
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
